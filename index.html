@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería La Recopa - Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2078&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-amber-800 tracking-tighter uppercase italic">La Recopa</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="hover:text-amber-700 font-medium">Inicio</a>
+                        <a href="#carta" class="hover:text-amber-700 font-medium">Carta</a>
+                        <a href="#contacto" class="hover:text-amber-700 font-medium">Contacto</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-stone-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="block py-2 text-stone-700">Inicio</a>
+            <a href="#carta" class="block py-2 text-stone-700">Carta</a>
+            <a href="#contacto" class="block py-2 text-stone-700">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient h-screen flex items-center justify-center text-center text-white px-4">
+        <div class="max-w-3xl">
+            <div class="inline-block bg-amber-600 text-xs font-bold px-3 py-1 mb-4 rounded-full uppercase tracking-widest">Desde el corazón de Delicias</div>
+            <h1 class="text-5xl md:text-7xl mb-6">Cafetería La Recopa</h1>
+            <p class="text-xl mb-8 font-light italic">Tu punto de encuentro en Zaragoza. El mejor café, desayunos artesanos y tapas para compartir.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#carta" class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-4 rounded-lg font-bold transition">Ver Carta</a>
+                <a href="#contacto" class="bg-white hover:bg-stone-100 text-stone-900 px-8 py-4 rounded-lg font-bold transition">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Rápida -->
+    <section class="py-12 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <i class="fas fa-star text-amber-500 mb-2"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wide">Valoración</p>
+                    <p class="text-lg">4,2 estrellas (235 reseñas)</p>
+                </div>
+                <div>
+                    <i class="fas fa-euro-sign text-amber-500 mb-2"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wide">Precio</p>
+                    <p class="text-lg">1€ - 10€ (Asequible)</p>
+                </div>
+                <div>
+                    <i class="fas fa-map-marker-alt text-amber-500 mb-2"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wide">Zona</p>
+                    <p class="text-lg italic">Delicias, Zaragoza</p>
+                </div>
+                <div>
+                    <i class="fas fa-utensils text-amber-500 mb-2"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wide">Servicio</p>
+                    <p class="text-lg">Comer allí y Para llevar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Carta -->
+    <section id="carta" class="py-20">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Nuestra Carta Especial</h2>
+                <p class="text-stone-500 italic">Selección de productos frescos cada día</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Desayunos -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 border-b pb-2 flex items-center">
+                        <i class="fas fa-coffee mr-3 text-amber-700"></i> Desayunos y Meriendas
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Café con Leche y Croissant</span>
+                                <span class="text-sm text-stone-500">Mantequilla artesana de alta calidad</span>
+                            </div>
+                            <span class="font-bold text-amber-800">2,80€</span>
+                        </li>
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Tostada con Tomate y Aceite</span>
+                                <span class="text-sm text-stone-500">Aceite de oliva virgen extra del Bajo Aragón</span>
+                            </div>
+                            <span class="font-bold text-amber-800">2,50€</span>
+                        </li>
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Zumo de Naranja Natural</span>
+                                <span class="text-sm text-stone-500">Recién exprimido</span>
+                            </div>
+                            <span class="font-bold text-amber-800">2,20€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tapas -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 border-b pb-2 flex items-center">
+                        <i class="fas fa-hamburger mr-3 text-amber-700"></i> Tapas y Raciones
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Tortilla de Patata (Pinchazo)</span>
+                                <span class="text-sm text-stone-500">La joya de la casa, poco cuajada</span>
+                            </div>
+                            <span class="font-bold text-amber-800">2,50€</span>
+                        </li>
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Bocadillo de Calamares</span>
+                                <span class="text-sm text-stone-500">Con alioli casero o limón</span>
+                            </div>
+                            <span class="font-bold text-amber-800">5,50€</span>
+                        </li>
+                        <li class="flex justify-between items-end">
+                            <div>
+                                <span class="font-bold text-lg block">Ración de Bravas "Recopa"</span>
+                                <span class="text-sm text-stone-500">Con nuestra salsa picante secreta</span>
+                            </div>
+                            <span class="font-bold text-amber-800">4,50€</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center p-6 bg-stone-100 rounded-lg italic">
+                <p>Todos nuestros productos están disponibles para llevar. ¡Pregunta en barra!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería / Ambiente -->
+    <section class="bg-stone-900 py-20 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[500px]">
+                <div class="rounded-xl bg-cover bg-center col-span-2 row-span-2" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');"></div>
+                <div class="rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="rounded-xl bg-cover bg-center" style="background-image: url('https://dosg.net/wp-content/uploads/2018/03/cafeteria.jpg');"></div>
+                <div class="rounded-xl bg-cover bg-center col-span-2" style="background-image: url('https://images.unsplash.com/photo-1485182708500-e8f1f318ba72?q=80&w=2110&auto=format&fit=crop');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto y Ubicación -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8 italic">¿Dónde encontrarnos?</h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marked-alt text-amber-700 text-xl mt-1 mr-4"></i>
+                            <div>
+                                <p class="font-bold">Dirección:</p>
+                                <p>C. de Andrés Vicente, 17. Barrio Delicias, 50017 Zaragoza.</p>
+                                <p class="text-sm text-stone-500">(Junto a Peluquería Luis Andres Vicente)</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone text-amber-700 text-xl mt-1 mr-4"></i>
+                            <div>
+                                <p class="font-bold">Teléfono:</p>
+                                <p><a href="tel:976315715" class="hover:text-amber-700">976 31 57 15</a></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-amber-700 text-xl mt-1 mr-4"></i>
+                            <div>
+                                <p class="font-bold">Horarios:</p>
+                                <p>Abierto todos los días de 07:00 a 23:00</p>
+                                <p class="text-xs text-stone-400 font-light">Consultar festivos específicos</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-10 flex gap-4">
+                        <a href="https://maps.google.com?q=C.+de+Andrés+Vicente,+17,+50017+Zaragoza" target="_blank" class="flex items-center gap-2 text-white bg-blue-600 px-6 py-3 rounded-full hover:bg-blue-700 transition">
+                            <i class="fab fa-google"></i> Ir con Google Maps
+                        </a>
+                    </div>
+                </div>
+                <div class="h-[400px] bg-stone-200 rounded-2xl overflow-hidden shadow-2xl relative border-8 border-white">
+                    <!-- Placeholder de Mapa -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-stone-50">
+                        <i class="fas fa-map-pin text-5xl text-red-500 mb-4 animate-bounce"></i>
+                        <p class="text-xl font-bold">Zaragoza - Delicias</p>
+                        <p class="text-stone-500 mt-2">Nuestra cafetería está situada estratégicamente en una de las calles más vivas de las Delicias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b border-stone-200 pb-8 mb-8">
+                <div class="mb-6 md:mb-0">
+                    <span class="text-2xl font-bold text-amber-800 tracking-tighter uppercase italic">La Recopa</span>
+                    <p class="text-sm text-stone-500 mt-2">Tu rincón favorito en Zaragoza</p>
+                </div>
+                <div class="flex space-x-6 text-xl">
+                    <a href="#" class="text-stone-400 hover:text-blue-600 transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-stone-400 hover:text-pink-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-stone-400 hover:text-green-600 transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-xs text-stone-500 uppercase tracking-widest font-bold">
+                <button onclick="showModal('aviso-legal')" class="hover:text-amber-800 transition">Aviso Legal</button>
+                <button onclick="showModal('privacidad')" class="hover:text-amber-800 transition">Política de Privacidad</button>
+                <button onclick="showModal('cookies')" class="hover:text-amber-800 transition">Cookies</button>
+            </div>
+            <div class="text-center mt-12 text-stone-400 text-xs">
+                &copy; 2024 Cafetería La Recopa. C. de Andrés Vicente, 17, 50017 Zaragoza.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: AVISO LEGAL -->
+    <div id="aviso-legal" class="modal">
+        <div class="bg-white max-w-4xl mx-auto mt-20 mb-20 p-8 rounded-xl relative shadow-2xl">
+            <button onclick="hideModal('aviso-legal')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6">Aviso Legal</h2>
+            <div class="space-y-4 text-stone-700 leading-relaxed">
+                <p><strong>1. Identificación del Titular:</strong> En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se informa que el titular de este sitio web es Cafetería La Recopa, con domicilio social en C. de Andrés Vicente, 17, 50017 Zaragoza.</p>
+                <p><strong>2. Propiedad Intelectual:</strong> Los contenidos de este sitio web, incluyendo textos, imágenes y diseño gráfico, pertenecen a Cafetería La Recopa o a terceros que han autorizado su uso. Queda prohibida su reproducción sin consentimiento previo.</p>
+                <p><strong>3. Responsabilidad:</strong> El titular no se hace responsable de los errores en los contenidos, ni de los daños derivados del uso de la web o de links externos.</p>
+                <p><strong>4. Jurisdicción:</strong> Para cualquier controversia, las partes se someten a los juzgados y tribunales de Zaragoza, España.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PRIVACIDAD -->
+    <div id="privacidad" class="modal">
+        <div class="bg-white max-w-4xl mx-auto mt-20 mb-20 p-8 rounded-xl relative shadow-2xl">
+            <button onclick="hideModal('privacidad')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6">Política de Privacidad</h2>
+            <div class="space-y-4 text-stone-700 leading-relaxed">
+                <p><strong>Responsable del Tratamiento:</strong> Cafetería La Recopa.</p>
+                <p><strong>Finalidad:</strong> Los datos que usted nos proporcione (en caso de contacto telefónico o presencial) serán tratados con el único fin de gestionar su solicitud o reserva.</p>
+                <p><strong>Legitimación:</strong> El tratamiento se basa en el consentimiento del interesado al contactarnos.</p>
+                <p><strong>Derechos:</strong> Usted tiene derecho a acceder, rectificar y suprimir sus datos personales dirigiéndose a nuestro establecimiento físico en Zaragoza o mediante contacto telefónico oficial.</p>
+                <p><strong>Seguridad:</strong> Aplicamos medidas técnicas para garantizar que sus datos no sean alterados ni perdidos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COOKIES -->
+    <div id="cookies" class="modal">
+        <div class="bg-white max-w-4xl mx-auto mt-20 mb-20 p-8 rounded-xl relative shadow-2xl">
+            <button onclick="hideModal('cookies')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6">Política de Cookies</h2>
+            <div class="space-y-4 text-stone-700 leading-relaxed">
+                <p>Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de navegación y ofrecer contenidos de interés.</p>
+                <p><strong>¿Qué son las cookies?</strong> Son pequeños archivos de texto que se almacenan en su navegador al visitar casi cualquier página web.</p>
+                <p><strong>Tipos de cookies utilizadas:</strong></p>
+                <ul class="list-disc ml-6">
+                    <li><strong>Técnicas:</strong> Necesarias para el funcionamiento básico de la web.</li>
+                    <li><strong>Analíticas:</strong> Para medir el tráfico web (ej. Google Analytics).</li>
+                    <li><strong>Sociales:</strong> Para permitir interactuar con redes sociales.</li>
+                </ul>
+                <p>Usted puede desactivar las cookies en cualquier momento a través de la configuración de su navegador (Chrome, Firefox, Safari, Edge).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú al hacer click en enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Funciones de Modal
+        function showModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer click fuera
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
